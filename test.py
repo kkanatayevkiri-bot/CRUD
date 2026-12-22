@@ -42,19 +42,21 @@ def add_task(task:str, path:str = PATH):
         conn.close()
 
 def isInteger(num:int)->bool:
-    if not num.isdigit() or not isinstance(task_id, int) or task_id <= 0:
-        return
+    if not num.isdigit() and not isinstance(num, int):
+        return False
+    return True
 
 def isString(task:str)->bool:
     task = task.strip()
-    if not task.isalpha() or not task or not isinstance(task, str):
+    if not task and not task.isalpha() and not isinstance(task, str):
         return False
+    return True
 
 def remove_task(task_id:int, path:str = PATH):
     if not isInteger(task_id):
         return
-    int(task_id)
 
+    int(task_id)
     conn = connectdb(path)
     cursor = conn.cursor()
     try:
@@ -69,9 +71,10 @@ def update_task(id_num:str, task:str):
         return
     if not isString(task):
         return
+
     int(id_num)
 
-    conn = connectdb()
+    conn = connectdb(PATH)
     cursor = conn.cursor()
     try:
         cursor.execute("UPDATE tasks SET task=? WHERE id=?",(task, id_num))
